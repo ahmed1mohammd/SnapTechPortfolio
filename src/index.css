@@ -1,0 +1,236 @@
+@import url('https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&family=Cairo:wght@300;400;600;700;800&family=Inter:wght@300;400;600;700;800&family=Montserrat:wght@300;400;600;700;800&display=swap');
+
+:root {
+  /* Light Theme Defaults */
+  --bg-color: #FFFFFF;
+  --text-primary: #1A1A1A;
+  --text-secondary: #4a4a4a;
+  --accent-blue: #007BFF;
+  --accent-glow: rgba(0, 123, 255, 0.2);
+  
+  --font-global: 'Montserrat', sans-serif;
+  --font-arabic: 'Cairo', sans-serif;
+  
+  --transition-speed: 0.3s;
+}
+
+[data-theme='dark'] {
+  --bg-color: #050505;
+  --text-primary: #FFFFFF;
+  --text-secondary: #8a9bb2; /* Tinted Blues */
+  --accent-blue: #007BFF;
+  --accent-glow: rgba(0, 123, 255, 0.5);
+  --bg-gradient: radial-gradient(circle at center, #001f3f 0%, #050505 100%);
+  --card-stroke: rgba(0, 123, 255, 0.1);
+}
+
+[dir='rtl'] {
+  font-family: var(--font-arabic);
+}
+
+[dir='ltr'] {
+  font-family: var(--font-global);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  background-image: var(--bg-gradient, none);
+  color: var(--text-primary);
+  font-family: var(--font-global); /* default */
+  transition: background-color var(--transition-speed), color var(--transition-speed), background-image var(--transition-speed);
+  overflow-x: hidden;
+  cursor: none; /* Hide default cursor for custom cursor */
+  min-height: 100vh;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+p {
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Reusable Utility Classes */
+
+
+.section {
+  padding: 3.5rem 0;
+  position: relative;
+}
+
+.title {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  display: block;
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--accent-blue);
+  box-shadow: 0 0 10px var(--accent-glow);
+  border-radius: 2px;
+}
+
+.btn-primary {
+  background-color: var(--accent-blue);
+  color: #fff;
+  border: none;
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: none;
+  box-shadow: 0 0 15px var(--accent-glow);
+  transition: all var(--transition-speed);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px var(--accent-glow);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--accent-blue);
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 30px;
+  cursor: none;
+  transition: all var(--transition-speed);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-secondary:hover {
+  background-color: var(--accent-glow);
+}
+
+/* --- Cyber-Circuit Aesthetics --- */
+
+.circuit-divider {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(128, 128, 128, 0.2), transparent);
+  position: relative;
+  overflow: hidden;
+  margin: 2rem 0;
+}
+
+[data-theme='dark'] .circuit-divider {
+  background: linear-gradient(90deg, transparent, rgba(0, 123, 255, 0.2), transparent);
+}
+
+.circuit-divider::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, var(--accent-blue), transparent);
+  animation: circuitFlow 3s infinite linear;
+}
+
+@keyframes circuitFlow {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes glitch {
+  0% { transform: translate(0) }
+  20% { transform: translate(-2px, 2px) }
+  40% { transform: translate(-2px, -2px) }
+  60% { transform: translate(2px, 2px) }
+  80% { transform: translate(2px, -2px) }
+  100% { transform: translate(0) }
+}
+/* Custom Cursor */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--accent-blue);
+  box-shadow: 0 0 20px var(--accent-glow), 0 0 40px var(--accent-glow);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out, width 0.2s, height 0.2s;
+  mix-blend-mode: screen;
+}
+
+[data-theme='light'] .custom-cursor {
+  mix-blend-mode: multiply;
+}
+
+.custom-cursor.hovering {
+  width: 50px;
+  height: 50px;
+  background-color: transparent;
+  border: 2px solid var(--accent-blue);
+}
+
+/* Dynamic Classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+}
+
+[data-theme='dark'] .glass-panel {
+  border: 1px solid var(--card-stroke);
+}
+
+[data-theme='light'] .glass-panel {
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+/* Utilities */
+.text-center { text-align: center; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-4 { margin-top: 1rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-4 { margin-bottom: 1rem; }
+
+@media (max-width: 1024px) {
+  body { zoom: 90%; }
+}

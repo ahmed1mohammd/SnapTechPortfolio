@@ -1,0 +1,89 @@
+.contact-section {
+  padding-bottom: 6rem;
+}
+
+
+
+.contact-info, .contact-form {
+  padding: 3rem;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.icon-box {
+  background: rgba(0, 123, 255, 0.1);
+  color: var(--accent-blue);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.custom-input {
+  width: 100%;
+  padding: 1rem;
+  background: rgba(128, 128, 128, 0.1);
+  border: 1px solid rgba(128, 128, 128, 0.2);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: all var(--transition-speed);
+  cursor: none;
+}
+
+.custom-input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 10px var(--accent-glow);
+  background: transparent;
+  color: var(--text-primary);
+}
+
+.custom-input.is-invalid {
+  border-color: #ff4d4f;
+}
+
+.error-text {
+  color: #ff4d4f;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  display: block;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.status-msg {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-weight: 600;
+}
+
+.status-msg.success { color: #52c41a; }
+.status-msg.error { color: #ff4d4f; }
+
+@media (max-width: 768px) {
+  .contact-info, .contact-form {
+    padding: 2rem;
+  }
+}
